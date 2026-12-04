@@ -24,6 +24,13 @@
             min-height: 110px;
         }
 
+        /* Destello visual al crear y bajar hasta una nueva plantilla */
+        .card-plantilla.nueva-destacada {
+            border-color: #60a5fa !important;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35), 0 18px 36px rgba(0, 0, 0, 0.35);
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
         /* Diseño responsivo horizontal para Cédulas de Funcionarios (evita quiebres verticales) */
         .lista-funcionarios-grid {
             display: flex;
@@ -119,6 +126,80 @@
             font-size: 0.8rem;
         }
 
+        /* ==========================================
+           RECUADRO DESTACADO PARA LA FRASE DEL FOOTER
+           ========================================== */
+        .footer {
+            padding: 28px clamp(16px, 3vw, 40px) 34px;
+            background: transparent;
+            border-top: none;
+        }
+
+        .footer-quote-card {
+            position: relative;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px 26px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(19, 34, 58, 0.95), rgba(9, 16, 29, 0.98));
+            border: 1px solid rgba(96, 165, 250, 0.32);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            overflow: hidden;
+        }
+
+        .footer-quote-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 15%;
+            right: 15%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #f5b942, #60a5fa, transparent);
+        }
+
+        .footer-quote-icon {
+            flex-shrink: 0;
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: rgba(245, 185, 66, 0.14);
+            border: 1px solid rgba(245, 185, 66, 0.32);
+            color: #fbbf24;
+            font-size: 1.35rem;
+            box-shadow: 0 0 18px rgba(245, 185, 66, 0.14);
+        }
+
+        .footer-quote-card p {
+            margin: 0;
+            font-size: clamp(1.02rem, 1.4vw, 1.16rem);
+            font-weight: 500;
+            font-style: italic;
+            line-height: 1.55;
+            letter-spacing: 0.01em;
+            color: #f1f5f9;
+            text-align: left;
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .footer-quote-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 18px 18px;
+                gap: 12px;
+            }
+            .footer-quote-card p {
+                text-align: center;
+                font-size: 1rem;
+            }
+        }
+
         @media (max-width: 480px) {
             .item-funcionario-row {
                 flex-wrap: wrap;
@@ -134,33 +215,6 @@
 </head>
 <body>
 
-    <!-- PANTALLA DE LOGIN ÚNICO -->
-    <div id="loginOverlay" class="login-overlay">
-        <div class="login-card">
-            <div class="login-icon" style="background: transparent; border: none;">
-                <img src="logo-minterior.png" alt="Ministerio del Interior" style="width: 75px; height: 75px; object-fit: contain;">
-            </div>
-            <h2>NUEVE96SEIS</h2>
-            <p id="subtextLogin">Acceso Institucional - Comisaría Quinta</p>
-            
-            <form id="loginForm">
-                <div class="login-group">
-                    <label for="user"><i class="fa-solid fa-shield-halved"></i> Usuario</label>
-                    <input type="text" id="user" class="input-field" placeholder="COMISARIA QUINTA" autocomplete="username" required>
-                </div>
-                <div class="login-group">
-                    <label for="pass"><i class="fa-solid fa-lock"></i> Contraseña</label>
-                    <input type="password" id="pass" class="input-field" placeholder="Contraseña" autocomplete="current-password" required>
-                </div>
-                <div id="loginError" class="login-error" style="display: none;"></div>
-                
-                <button type="submit" class="btn-login">
-                    <i class="fa-solid fa-right-to-bracket"></i> Ingresar al Sistema
-                </button>
-            </form>
-        </div>
-    </div>
-
     <!-- SIDEBAR DE NAVEGACIÓN -->
     <aside class="sidebar" id="mainSidebar">
         <div class="sidebar-brand">
@@ -172,10 +226,9 @@
             <li><a href="#" class="nav-link" onclick="seleccionarMenu(this, 'cedulasFuncionarios')"><i class="fa-solid fa-address-card"></i> Cédulas de Funcionarios</a></li>
         </ul>
         <div class="sidebar-footer-logout">
-            <div id="infoUsuarioLogueado" style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px; text-align: center; overflow: hidden; text-overflow: ellipsis;"></div>
-            <button type="button" id="btnLogout" class="btn-logout" title="Cerrar Sesión">
-                <i class="fa-solid fa-power-off"></i> Cerrar Sesión
-            </button>
+            <div style="font-size: 0.75rem; color: #94a3b8; text-align: center;">
+                <i class="fa-solid fa-shield-halved" style="color: #34d399;"></i> Unidad: <strong>COMISARÍA QUINTA</strong>
+            </div>
         </div>
     </aside>
 
@@ -199,7 +252,7 @@
                 <!-- BLOQUE: CONFIGURADOR DE FUNCIONARIOS ACTUANTES (HASTA 3 - 8 HORAS) -->
                 <div style="padding: 18px 24px; margin-bottom: 25px; background: linear-gradient(145deg, rgba(30, 58, 138, 0.25), rgba(16, 24, 39, 0.95)); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px;">
                     <div class="section-header" style="margin-bottom: 12px;">
-                        <h2 style="font-size: 1.1rem;"><i class="fa-solid fa-user-shield" style="color: #60a5fa;"></i> Funcionarios Actuantes en Servicio (Autofill 8 Horas)</h2>
+                        <h2 style="font-size: 1.1rem;"><i class="fa-solid fa-user-shield" style="color: #60a5fa;"></i> Funcionarios Actuantes en Servicio (Autocompletar durante 8 Horas)</h2>
                         <button type="button" id="btnResetActuantes" class="btn-volver" title="Restablecer a Neutro" style="margin: 0; padding: 6px 12px; font-size: 0.75rem;">
                             <i class="fa-solid fa-rotate-right"></i> Restablecer Neutro
                         </button>
@@ -262,11 +315,16 @@
         </main>
 
         <footer class="footer">
-            <p><i class="fa-solid fa-handshake-angle"></i> "Un buen turno no se mide por lo tranquilo que esté, sino por saber que tenés a alguien que te respalda al lado."</p>
+            <div class="footer-quote-card">
+                <div class="footer-quote-icon" aria-hidden="true">
+                    <i class="fa-solid fa-handshake-angle"></i>
+                </div>
+                <p>“Un buen turno no se mide por lo tranquilo que esté, sino por saber que tenés a alguien que te respalda al lado.”</p>
+            </div>
         </footer>
     </div>
 
-    <!-- SCRIPT DE FIREBASE Y LÓGICA DE CONTROL DE ACCESO ÚNICO + CÉDULAS + RESPALDO OFFLINE -->
+    <!-- SCRIPT DE FIREBASE + CÉDULAS + RESPALDO OFFLINE -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { 
@@ -309,47 +367,6 @@
         window.addEventListener('online', actualizarEstadoRed);
         window.addEventListener('offline', actualizarEstadoRed);
         actualizarEstadoRed();
-
-        // --- CONTROL DE ACCESO ÚNICO (COMISARIA QUINTA / UNIDA) ---
-        const USUARIO_UNICO = "COMISARIA QUINTA";
-        const CLAVE_UNICA = "UNIDA";
-
-        const loginOverlay = document.getElementById('loginOverlay');
-        const loginForm = document.getElementById('loginForm');
-        const loginError = document.getElementById('loginError');
-        const btnLogout = document.getElementById('btnLogout');
-        const infoUsuarioLogueado = document.getElementById('infoUsuarioLogueado');
-
-        function iniciarSesionUI() {
-            loginOverlay.style.display = 'none';
-            infoUsuarioLogueado.innerHTML = `<i class="fa-solid fa-shield-halved" style="color: #34d399;"></i> Unidad: <strong>${USUARIO_UNICO}</strong>`;
-        }
-
-        if (localStorage.getItem('usuario_activo') === USUARIO_UNICO) {
-            iniciarSesionUI();
-        } else {
-            localStorage.removeItem('usuario_activo');
-        }
-
-        loginForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const u = document.getElementById('user').value.trim().toUpperCase();
-            const p = document.getElementById('pass').value.trim().toUpperCase();
-
-            if (u === USUARIO_UNICO && p === CLAVE_UNICA) {
-                loginError.style.display = 'none';
-                localStorage.setItem('usuario_activo', USUARIO_UNICO);
-                iniciarSesionUI();
-            } else {
-                loginError.style.display = 'block';
-                loginError.innerText = "Usuario o contraseña incorrectos.";
-            }
-        });
-
-        btnLogout.addEventListener('click', () => {
-            localStorage.removeItem('usuario_activo');
-            location.reload();
-        });
 
         // Navegación entre Pestañas
         window.seleccionarMenu = function(elemento, seccionId) {
@@ -629,9 +646,29 @@
         const inputBuscarPlantilla = document.getElementById('inputBuscarPlantilla');
         let listaPlantillasCargadas = obtenerPlantillasLocales();
         let editandoPlantillaActiva = false;
+        let scrollANuevaPendiente = false;
+
+        function bajarHastaUltimaPlantilla() {
+            const ultimaTarjeta = gridPlantillas.lastElementChild;
+            if (!ultimaTarjeta) return;
+
+            ultimaTarjeta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            ultimaTarjeta.classList.add('nueva-destacada');
+            setTimeout(() => ultimaTarjeta.classList.remove('nueva-destacada'), 2200);
+
+            const tituloEditable = ultimaTarjeta.querySelector('h3[contenteditable="true"]');
+            if (tituloEditable) {
+                tituloEditable.focus({ preventScroll: true });
+                const rango = document.createRange();
+                rango.selectNodeContents(tituloEditable);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(rango);
+            }
+        }
 
         function renderizarPlantillas(forzar = false) {
-            if (!forzar && (editandoPlantillaActiva || (document.activeElement && document.activeElement.isContentEditable))) {
+            if (!forzar && !scrollANuevaPendiente && (editandoPlantillaActiva || (document.activeElement && document.activeElement.isContentEditable))) {
                 return;
             }
 
@@ -724,6 +761,11 @@
 
                 gridPlantillas.appendChild(card);
             });
+
+            if (scrollANuevaPendiente) {
+                scrollANuevaPendiente = false;
+                requestAnimationFrame(() => bajarHastaUltimaPlantilla());
+            }
         }
 
         renderizarPlantillas(true);
@@ -742,6 +784,12 @@
         if (inputBuscarPlantilla) inputBuscarPlantilla.addEventListener('input', () => renderizarPlantillas(true));
 
         document.getElementById('btnNuevaPlantilla').addEventListener('click', async () => {
+            if (inputBuscarPlantilla && inputBuscarPlantilla.value.trim() !== '') {
+                inputBuscarPlantilla.value = '';
+            }
+            editandoPlantillaActiva = false;
+            scrollANuevaPendiente = true;
+
             const nueva = { orden: Date.now(), titulo: "Nueva Plantilla", texto: "Texto..." };
             if (navigator.onLine) {
                 await addDoc(collection(db, "plantillas"), { ...nueva, creado: serverTimestamp() });
