@@ -12,12 +12,14 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Garantizar edición fluida en título y narración de plantillas */
+        /* Garantizar edición fluida solo en la plantilla recién creada */
         .card-plantilla h3[contenteditable="true"],
         .card-plantilla code[contenteditable="true"] {
             user-select: text;
             -webkit-user-select: text;
             cursor: text;
+            outline: 1px dashed rgba(96, 165, 250, 0.45);
+            border-radius: 4px;
         }
 
         .card-plantilla code[contenteditable="true"] {
@@ -29,6 +31,11 @@
             border-color: #60a5fa !important;
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35), 0 18px 36px rgba(0, 0, 0, 0.35);
             transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        /* Inputs de actuantes siempre en mayúsculas */
+        .input-mayusculas {
+            text-transform: uppercase;
         }
 
         /* Diseño responsivo horizontal para Cédulas de Funcionarios (evita quiebres verticales) */
@@ -252,17 +259,17 @@
                 <!-- BLOQUE: CONFIGURADOR DE FUNCIONARIOS ACTUANTES (HASTA 3 - 8 HORAS) -->
                 <div style="padding: 18px 24px; margin-bottom: 25px; background: linear-gradient(145deg, rgba(30, 58, 138, 0.25), rgba(16, 24, 39, 0.95)); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px;">
                     <div class="section-header" style="margin-bottom: 12px;">
-                        <h2 style="font-size: 1.1rem;"><i class="fa-solid fa-user-shield" style="color: #60a5fa;"></i> Funcionarios Actuantes en Servicio (Autocompletar durante 8 Horas)</h2>
+                        <h2 style="font-size: 1.1rem;"><i class="fa-solid fa-user-shield" style="color: #60a5fa;"></i> Funcionarios Actuantes en Servicio (Autofill 8 Horas)</h2>
                         <button type="button" id="btnResetActuantes" class="btn-volver" title="Restablecer a Neutro" style="margin: 0; padding: 6px 12px; font-size: 0.75rem;">
                             <i class="fa-solid fa-rotate-right"></i> Restablecer Neutro
                         </button>
                     </div>
-                    <p class="section-desc" style="margin-bottom: 12px; font-size: 0.85rem;">Ingrese 2 o hasta 3 funcionarios una sola vez. Las plantillas se autocompletarán automáticamente durante 8 horas.</p>
+                    <p class="section-desc" style="margin-bottom: 12px; font-size: 0.85rem;">Ingrese 2 o hasta 3 funcionarios una sola vez (se guardan automáticamente en MAYÚSCULAS). Las plantillas se autocompletarán durante 8 horas.</p>
                     
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) auto; gap: 12px; align-items: center;">
-                        <input type="text" id="inputAgente1" placeholder="1.º Funcionario (Ej: AGENTE PÉREZ)" class="input-field">
-                        <input type="text" id="inputAgente2" placeholder="2.º Funcionario (Ej: AGENTE GÓMEZ)" class="input-field">
-                        <input type="text" id="inputAgente3" placeholder="3.º Funcionario (Opcional)" class="input-field">
+                        <input type="text" id="inputAgente1" placeholder="1.º Funcionario (Ej: AGENTE AXEL CASTELL)" class="input-field input-mayusculas">
+                        <input type="text" id="inputAgente2" placeholder="2.º Funcionario (Ej: AGENTE GÓMEZ)" class="input-field input-mayusculas">
+                        <input type="text" id="inputAgente3" placeholder="3.º Funcionario (Opcional)" class="input-field input-mayusculas">
                         <button type="button" id="btnGuardarActuantes" class="btn-agregar" style="margin: 0;">
                             <i class="fa-solid fa-clock"></i> Fijar por 8 Horas
                         </button>
@@ -278,7 +285,7 @@
                         </button>
                     </div>
                 </div>
-                <p class="section-desc">Seleccione una plantilla para editarla, copiarla o mantenerla actualizada en todos los dispositivos conectados.</p>
+                <p class="section-desc">Las narraciones existentes son de solo lectura para copiar directo; únicamente la plantilla recién creada se puede editar al momento de crearla.</p>
 
                 <!-- BUSCADOR INTELIGENTE DE PLANTILLAS -->
                 <div style="position: relative; margin-bottom: 20px;">
@@ -386,7 +393,24 @@
             }
         };
 
-        // --- GESTIÓN DE FUNCIONARIOS ACTUANTES (HASTA 3 - 8 HORAS) ---
+        // --- GESTIÓN DE FUNCIONARIOS ACTUANTES (HASTA 3 - 8 HORAS - SIEMPRE MAYÚSCULAS) ---
+        const inputAgente1 = document.getElementById('inputAgente1');
+        const inputAgente2 = document.getElementById('inputAgente2');
+        const inputAgente3 = document.getElementById('inputAgente3');
+        const estadoActuantes = document.getElementById('estadoActuantes');
+
+        [inputAgente1, inputAgente2, inputAgente3].forEach((inp) => {
+            if (!inp) return;
+            inp.addEventListener('input', () => {
+                const pos = inp.selectionStart;
+                const upper = inp.value.toUpperCase();
+                if (inp.value !== upper) {
+                    inp.value = upper;
+                    try { inp.setSelectionRange(pos, pos); } catch (e) {}
+                }
+            });
+        });
+
         function verificarExpiracionActuantes() {
             const horaGuardada = localStorage.getItem('actuantes_timestamp');
             if (horaGuardada && (Date.now() - parseInt(horaGuardada) > 8 * 3600 * 1000)) {
@@ -398,17 +422,14 @@
         }
         verificarExpiracionActuantes();
 
-        const inputAgente1 = document.getElementById('inputAgente1');
-        const inputAgente2 = document.getElementById('inputAgente2');
-        const inputAgente3 = document.getElementById('inputAgente3');
-        const estadoActuantes = document.getElementById('estadoActuantes');
-
         function formatearActuantesTexto() {
             const lista = [
                 localStorage.getItem('agente_1'),
                 localStorage.getItem('agente_2'),
                 localStorage.getItem('agente_3')
-            ].filter(Boolean);
+            ]
+                .map(v => (v || '').trim().toUpperCase())
+                .filter(Boolean);
 
             if (lista.length === 0) return '';
             if (lista.length === 1) return lista[0];
@@ -417,9 +438,9 @@
         }
 
         function actualizarUIActuantes() {
-            const a1 = localStorage.getItem('agente_1') || '';
-            const a2 = localStorage.getItem('agente_2') || '';
-            const a3 = localStorage.getItem('agente_3') || '';
+            const a1 = (localStorage.getItem('agente_1') || '').toUpperCase();
+            const a2 = (localStorage.getItem('agente_2') || '').toUpperCase();
+            const a3 = (localStorage.getItem('agente_3') || '').toUpperCase();
             inputAgente1.value = a1;
             inputAgente2.value = a2;
             inputAgente3.value = a3;
@@ -492,7 +513,7 @@
         ];
 
         function normalizarTexto(txt) {
-            return (txt || '').toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+            return (txt || '').toString().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
         }
 
         const listaFuncionariosContainer = document.getElementById('listaFuncionariosContainer');
@@ -571,7 +592,12 @@
 
         // --- PLANTILLAS OPERATIVAS (GARANTIZANDO LAS 18 OFICIALES + PERSONALIZADAS) ---
         const plantillasOficiales = [
-            { orden: 1, titulo: "01. Operativo Ciudad", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en Móvil Oficial SMI5783 se procede a efectuar OPERATIVO CIUDAD estático con conos para la ordenanza del tránsito en EL LUGAR DEL HECHO. Procediendo a identificar a los siguientes CONDUCTORES con sus respectivos Vehículos que a continuación se detalla:\n1)- CONDUCTOR: \nVEHÍCULO: \n2)- CONDUCTOR: \nVEHÍCULO: \nCursados los datos filiatorios de los conductores y sus vehículos en el Sistema de Gestión de Seguridad Pública carecen de requisitoria pendiente al día de la fecha.` },
+            { orden: 1, titulo: "01. Operativo Ciudad", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en Móvil Oficial SMI5783 se procede a efectuar OPERATIVO CIUDAD estático con conos para la ordenanza del tránsito en EL LUGAR DEL HECHO. Procediendo a identificar a los siguientes CONDUCTORES con sus respectivos Vehículos que a continuación se detalla:
+1)- CONDUCTOR: 
+VEHÍCULO: 
+2)- CONDUCTOR: 
+VEHÍCULO: 
+Cursados los datos filiatorios de los conductores y sus vehículos en el Sistema de Gestión de Seguridad Pública carecen de requisitoria pendiente al día de la fecha.` },
             { orden: 2, titulo: "02. Recorrida Auto Balsa", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783, se efectuaron recorridas por AUTO BALSA, PLAYA SANTA MARÍA Y CAMINOS VECINALES de la zona. Finalizando sin novedad.-` },
             { orden: 3, titulo: "03. Liceo 6 y Escuela 13", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar un puesto de observación sito en la UBICACIÓN DEL HECHO CALLE MONSEÑOR NICOLINI ESQUINA DOCTOR VÍCTOR GRILLE C (OBRA EN CONSTRUCCIÓN), en prevención y disuasión de los delitos, finalizando sin novedad.` },
             { orden: 4, titulo: "04. Policlínica Nuevo Paysandú", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se realizó recorrida por el LUGAR DEL HECHO CALLE JUAN MANUEL BLANES ESQUINA AVENIDA DE LAS AMÉRICAS Y MONSEÑOR NICOLINI, zona de Policlínica de Salud Pública, finalizando sin novedad.-` },
@@ -582,11 +608,21 @@
             { orden: 9, titulo: "09. Recorrida Cancha de Racing", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se efectuó recorrida en la UBICACIÓN DEL HECHO CALLE REPÚBLICA DE CHILE ESQUINA COSTA RICA (CANCHA DE RACING), finalizando sin novedad.` },
             { orden: 10, titulo: "10. Puesto Melchora", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar un puesto de observación sito en la UBICACIÓN DEL HECHO AVENIDA DE LAS AMÉRICAS Y CAMINO LAS CANTERAS (centro educativo agrario MELCHORA CUENCA), por prevención y disuasión de los delitos, finalizando sin novedad.` },
             { orden: 11, titulo: "11. Recorrida Constancia", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO RUTA 3 KILÓMETRO 383, Localidad de Constancia. Finalizando sin novedad.` },
-            { orden: 12, titulo: "12. Recorridas Moteles", texto: `- MOTEL VENUS:\nEn el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO BULEVAR ARTIGAS ENTRE REPÚBLICA DE CHILE Y REPÚBLICA DE BOLIVIA, en Motel VENUS y zonas aledañas, finalizando sin novedad.-\n\n- MOTEL GENESIS:\nEn el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO STEFANEL Y COSTA RICA, en Motel GENESIS y zonas aledañas, finalizando sin novedad.\n\n- MOTEL FEELING Y FECHORÍAS:\nEn el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO AVENIDA DOCTOR ROLDÁN Y CALLE LOS OLIVOS, en Motel FEELING y FECHORÍAS este último actualmente abandonado como así también zonas aledañas, finalizando sin novedad.` },
+            { orden: 12, titulo: "12. Recorridas Moteles", texto: `- MOTEL VENUS:
+En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO BULEVAR ARTIGAS ENTRE REPÚBLICA DE CHILE Y REPÚBLICA DE BOLIVIA, en Motel VENUS y zonas aledañas, finalizando sin novedad.-
+
+- MOTEL GENESIS:
+En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO STEFANEL Y COSTA RICA, en Motel GENESIS y zonas aledañas, finalizando sin novedad.
+
+- MOTEL FEELING Y FECHORÍAS:
+En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO AVENIDA DOCTOR ROLDÁN Y CALLE LOS OLIVOS, en Motel FEELING y FECHORÍAS este último actualmente abandonado como así también zonas aledañas, finalizando sin novedad.` },
             { orden: 13, titulo: "13. Puesto AFE", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar un puesto de observación sito en la UBICACIÓN DEL HECHO CALLE COMERCIO ESQUINA AVENIDA DE LAS AMÉRICAS (Depósito AFE) en prevención y disuasión de los delitos, finalizando sin novedad.-` },
             { orden: 14, titulo: "14. Identificados", texto: `En el día de la fecha en circunstancias de recorridas, por parte de los FUNCIONARIOS ACTUANTES, en móvil SMI5783, se procede a Identificar a los TESTIGOS DEL EVENTO en el horario comprendido de _____ a _____ en las inmediaciones. Consultado a SGSP no poseen requisitoria al momento, a posterior se les permite continuar. Finalizando sin novedad.-` },
             { orden: 15, titulo: "15. Citación Cumplida", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil oficial SMI 5783 se concurre al domicilio de TESTIGO DEL EVENTO ____________________ quien firma recibo de citación dejando constancia de su notificación.-` },
-            { orden: 16, titulo: "16. Certificado de Vecindad", texto: `Se presenta el TESTIGO DEL EVENTO quien solicita al presente CERTIFICADO DE VECINDAD el que se expide a solicitud de la parte interesada y a solo efectos de justificar su domicilio ante Oficinas de __________________ expresando éste que reside en ______________.\nEl Compareciente es notificado de que la presente declaración posee carácter de DECLARACIÓN JURADA y que puede ser de aplicación el Art. 239 del Código Penal, que dice (Falsificación ideológica por un particular).\nEl que, con motivo del otorgamiento o formalización de un documento público, ante un funcionario público, prestare declaración falsa sobre su identidad o estado, o cualquiera otra circunstancia de hecho, será castigado con tres a veinticuatro meses de prisión.\nFirma al pié como constancia de que el domicilio declarado es verdadero.-` },
+            { orden: 16, titulo: "16. Certificado de Vecindad", texto: `Se presenta el TESTIGO DEL EVENTO quien solicita al presente CERTIFICADO DE VECINDAD el que se expide a solicitud de la parte interesada y a solo efectos de justificar su domicilio ante Oficinas de __________________ expresando éste que reside en ______________.
+El Compareciente es notificado de que la presente declaración posee carácter de DECLARACIÓN JURADA y que puede ser de aplicación el Art. 239 del Código Penal, que dice (Falsificación ideológica por un particular).
+El que, con motivo del otorgamiento o formalización de un documento público, ante un funcionario público, prestare declaración falsa sobre su identidad o estado, o cualquiera otra circunstancia de hecho, será castigado con tres a veinticuatro meses de prisión.
+Firma al pié como constancia de que el domicilio declarado es verdadero.-` },
             { orden: 17, titulo: "17. Recorrida Los Olivos", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por Barrio los Olivos, recorriendo calles internas. Finalizando sin novedad.-` },
             { orden: 18, titulo: "18. Recorrida Los Ceibos", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por Barrio Los Ceibos sito calle ROLDÁN ESQUINA REPÚBLICA DE BOLIVIA, recorriendo calles internas. Finalizando sin novedad.-` }
         ];
@@ -647,6 +683,11 @@
         let listaPlantillasCargadas = obtenerPlantillasLocales();
         let editandoPlantillaActiva = false;
         let scrollANuevaPendiente = false;
+        let plantillaRecienCreadaKey = null;
+
+        function obtenerClavePlantilla(p) {
+            return String(p.orden || p.id);
+        }
 
         function bajarHastaUltimaPlantilla() {
             const ultimaTarjeta = gridPlantillas.lastElementChild;
@@ -683,11 +724,14 @@
                 }
                 if (filtro && !p.titulo.toLowerCase().includes(filtro) && !textoProcesado.toLowerCase().includes(filtro)) return;
 
+                const esEditable = plantillaRecienCreadaKey !== null && obtenerClavePlantilla(p) === plantillaRecienCreadaKey;
+                const editableAttr = esEditable ? 'contenteditable="true"' : '';
+
                 const card = document.createElement('div');
                 card.className = 'card-plantilla';
                 card.innerHTML = `
-                    <h3 contenteditable="true">${p.titulo}</h3>
-                    <pre><code contenteditable="true">${textoProcesado}</code></pre>
+                    <h3 ${editableAttr}>${p.titulo}</h3>
+                    <pre><code ${editableAttr}>${textoProcesado}</code></pre>
                     <div style="display: flex; gap: 8px; align-self: flex-end; margin-top: 6px;">
                         <button type="button" class="btn-copiar-plantilla" style="background-color: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.3); padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.75rem;"><i class="fa-solid fa-copy"></i> Copiar</button>
                         <button type="button" class="btn-eliminar-plantilla" title="Eliminar"><i class="fa-solid fa-trash-can"></i></button>
@@ -699,33 +743,50 @@
                 const code = card.querySelector('code');
                 const btnCopiar = card.querySelector('.btn-copiar-plantilla');
 
-                pre.addEventListener('mousedown', (e) => e.stopPropagation());
-                code.addEventListener('mousedown', (e) => e.stopPropagation());
-                pre.addEventListener('click', (e) => {
-                    if (e.target === pre) code.focus();
-                });
+                if (esEditable) {
+                    pre.addEventListener('mousedown', (e) => e.stopPropagation());
+                    code.addEventListener('mousedown', (e) => e.stopPropagation());
+                    pre.addEventListener('click', (e) => {
+                        if (e.target === pre) code.focus();
+                    });
 
-                const pegarTextoPlano = (e) => {
-                    e.preventDefault();
-                    const texto = (e.clipboardData || window.clipboardData).getData('text/plain');
-                    document.execCommand('insertText', false, texto);
-                };
-                h3.addEventListener('paste', pegarTextoPlano);
-                code.addEventListener('paste', pegarTextoPlano);
+                    const pegarTextoPlano = (e) => {
+                        e.preventDefault();
+                        const texto = (e.clipboardData || window.clipboardData).getData('text/plain');
+                        document.execCommand('insertText', false, texto);
+                    };
+                    h3.addEventListener('paste', pegarTextoPlano);
+                    code.addEventListener('paste', pegarTextoPlano);
 
-                const marcarEdicionActiva = () => { editandoPlantillaActiva = true; };
-                const liberarEdicionActiva = () => {
-                    setTimeout(() => {
-                        if (!document.activeElement || !document.activeElement.isContentEditable) {
-                            editandoPlantillaActiva = false;
-                        }
-                    }, 200);
-                };
+                    const marcarEdicionActiva = () => { editandoPlantillaActiva = true; };
+                    const liberarEdicionActiva = () => {
+                        setTimeout(() => {
+                            if (!document.activeElement || !document.activeElement.isContentEditable) {
+                                editandoPlantillaActiva = false;
+                            }
+                        }, 200);
+                    };
 
-                h3.addEventListener('focus', marcarEdicionActiva);
-                code.addEventListener('focus', marcarEdicionActiva);
-                h3.addEventListener('blur', liberarEdicionActiva);
-                code.addEventListener('blur', liberarEdicionActiva);
+                    h3.addEventListener('focus', marcarEdicionActiva);
+                    code.addEventListener('focus', marcarEdicionActiva);
+                    h3.addEventListener('blur', liberarEdicionActiva);
+                    code.addEventListener('blur', liberarEdicionActiva);
+
+                    let tId;
+                    const guardar = () => {
+                        clearTimeout(tId);
+                        tId = setTimeout(async () => {
+                            p.titulo = h3.innerText;
+                            p.texto = code.innerText;
+                            guardarPlantillasLocales(listaPlantillasCargadas);
+                            if (navigator.onLine && !String(p.id).startsWith('local_')) {
+                                await updateDoc(doc(db, "plantillas", p.id), { titulo: h3.innerText, texto: code.innerText });
+                            }
+                        }, 800);
+                    };
+                    h3.addEventListener('input', guardar);
+                    code.addEventListener('input', guardar);
+                }
 
                 btnCopiar.addEventListener('click', () => {
                     navigator.clipboard.writeText(code.innerText).then(() => {
@@ -734,23 +795,12 @@
                     });
                 });
 
-                let tId;
-                const guardar = () => {
-                    clearTimeout(tId);
-                    tId = setTimeout(async () => {
-                        p.titulo = h3.innerText;
-                        p.texto = code.innerText;
-                        guardarPlantillasLocales(listaPlantillasCargadas);
-                        if (navigator.onLine && !String(p.id).startsWith('local_')) {
-                            await updateDoc(doc(db, "plantillas", p.id), { titulo: h3.innerText, texto: code.innerText });
-                        }
-                    }, 800);
-                };
-                h3.addEventListener('input', guardar);
-                code.addEventListener('input', guardar);
-
                 card.querySelector('.btn-eliminar-plantilla').addEventListener('click', async () => {
                     if (!confirm("¿Eliminar plantilla?")) return;
+                    if (obtenerClavePlantilla(p) === plantillaRecienCreadaKey) {
+                        plantillaRecienCreadaKey = null;
+                        editandoPlantillaActiva = false;
+                    }
                     listaPlantillasCargadas = listaPlantillasCargadas.filter(item => item.id !== p.id);
                     guardarPlantillasLocales(listaPlantillasCargadas);
                     renderizarPlantillas(true);
@@ -790,11 +840,14 @@
             editandoPlantillaActiva = false;
             scrollANuevaPendiente = true;
 
-            const nueva = { orden: Date.now(), titulo: "Nueva Plantilla", texto: "Texto..." };
+            const ordenNuevo = Date.now();
+            const nueva = { orden: ordenNuevo, titulo: "Nueva Plantilla", texto: "Texto..." };
+            plantillaRecienCreadaKey = String(ordenNuevo);
+
             if (navigator.onLine) {
                 await addDoc(collection(db, "plantillas"), { ...nueva, creado: serverTimestamp() });
             } else {
-                listaPlantillasCargadas.push({ id: `local_${Date.now()}`, ...nueva });
+                listaPlantillasCargadas.push({ id: `local_${ordenNuevo}`, ...nueva });
                 guardarPlantillasLocales(listaPlantillasCargadas);
                 renderizarPlantillas(true);
             }
