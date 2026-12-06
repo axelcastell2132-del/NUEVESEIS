@@ -259,7 +259,7 @@
                 <!-- BLOQUE: CONFIGURADOR DE FUNCIONARIOS ACTUANTES (HASTA 3 - 8 HORAS) -->
                 <div style="padding: 18px 24px; margin-bottom: 25px; background: linear-gradient(145deg, rgba(30, 58, 138, 0.25), rgba(16, 24, 39, 0.95)); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px;">
                     <div class="section-header" style="margin-bottom: 12px;">
-                        <h2 style="font-size: 1.1rem;"><i class="fa-solid fa-user-shield" style="color: #60a5fa;"></i> Funcionarios Actuantes en Servicio (Autofill 8 Horas)</h2>
+                        <h2 style="font-size: 1.1rem;"><i class="fa-solid fa-user-shield" style="color: #60a5fa;"></i> Funcionarios Actuantes en Servicio (Autocompletar durante 8 horas)</h2>
                         <button type="button" id="btnResetActuantes" class="btn-volver" title="Restablecer a Neutro" style="margin: 0; padding: 6px 12px; font-size: 0.75rem;">
                             <i class="fa-solid fa-rotate-right"></i> Restablecer Neutro
                         </button>
@@ -513,7 +513,7 @@
         ];
 
         function normalizarTexto(txt) {
-            return (txt || '').toString().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+            return (txt || '').toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
         }
 
         const listaFuncionariosContainer = document.getElementById('listaFuncionariosContainer');
@@ -590,44 +590,31 @@
             inputBuscarFuncionario.addEventListener('input', renderizarFuncionarios);
         }
 
-        // --- PLANTILLAS OPERATIVAS (GARANTIZANDO LAS 18 OFICIALES + PERSONALIZADAS) ---
+        // --- PLANTILLAS OPERATIVAS (SIN NÚMEROS, MOTELES SEPARADOS Y SIN HORARIOS) ---
         const plantillasOficiales = [
-            { orden: 1, titulo: "01. Operativo Ciudad", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en Móvil Oficial SMI5783 se procede a efectuar OPERATIVO CIUDAD estático con conos para la ordenanza del tránsito en EL LUGAR DEL HECHO. Procediendo a identificar a los siguientes CONDUCTORES con sus respectivos Vehículos que a continuación se detalla:
-1)- CONDUCTOR: 
-VEHÍCULO: 
-2)- CONDUCTOR: 
-VEHÍCULO: 
-Cursados los datos filiatorios de los conductores y sus vehículos en el Sistema de Gestión de Seguridad Pública carecen de requisitoria pendiente al día de la fecha.` },
-            { orden: 2, titulo: "02. Recorrida Auto Balsa", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783, se efectuaron recorridas por AUTO BALSA, PLAYA SANTA MARÍA Y CAMINOS VECINALES de la zona. Finalizando sin novedad.-` },
-            { orden: 3, titulo: "03. Liceo 6 y Escuela 13", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar un puesto de observación sito en la UBICACIÓN DEL HECHO CALLE MONSEÑOR NICOLINI ESQUINA DOCTOR VÍCTOR GRILLE C (OBRA EN CONSTRUCCIÓN), en prevención y disuasión de los delitos, finalizando sin novedad.` },
-            { orden: 4, titulo: "04. Policlínica Nuevo Paysandú", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se realizó recorrida por el LUGAR DEL HECHO CALLE JUAN MANUEL BLANES ESQUINA AVENIDA DE LAS AMÉRICAS Y MONSEÑOR NICOLINI, zona de Policlínica de Salud Pública, finalizando sin novedad.-` },
-            { orden: 5, titulo: "05. Recorrida Nuevo Paysandú", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se efectuó recorrida en Barrio Nuevo Paysandú, por las calles, Monseñor Nicolini, María Ustia de Goya, Park Way, José Segundo Carballo, Calle 100, Juan Manuel Blanes, Víctor Grille, Raúl Celone, Marcelina Brugos de Fleitas, etc, finalizando sin novedad.-` },
-            { orden: 6, titulo: "06. Puesto Escuela Barrio Norte", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar un puesto de observación sito en la UBICACIÓN DEL HECHO CALLE REPÚBLICA DE VENEZUELA ESQUINA ASUNCIÓN, por prevención y disuasión de los delitos, finalizando sin novedad.` },
-            { orden: 7, titulo: "07. Recorrida Barrio Norte", texto: `En el día de la fecha FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por calle Valparaíso, Asunción, La Paz, Ecuador, Bolivia, Colombia, Costa Rica, Panamá Rep, Venezuela y calles internas del Barrio Norte. Finalizando sin novedad.-` },
-            { orden: 8, titulo: "08. Cancha de Pádel", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se efectuó puesto de observación en CAMINO LAS CANTERAS Y REPÚBLICA DE CHILE (cancha de biopadel), finalizando sin novedad.-` },
-            { orden: 9, titulo: "09. Recorrida Cancha de Racing", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se efectuó recorrida en la UBICACIÓN DEL HECHO CALLE REPÚBLICA DE CHILE ESQUINA COSTA RICA (CANCHA DE RACING), finalizando sin novedad.` },
-            { orden: 10, titulo: "10. Puesto Melchora", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar un puesto de observación sito en la UBICACIÓN DEL HECHO AVENIDA DE LAS AMÉRICAS Y CAMINO LAS CANTERAS (centro educativo agrario MELCHORA CUENCA), por prevención y disuasión de los delitos, finalizando sin novedad.` },
-            { orden: 11, titulo: "11. Recorrida Constancia", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO RUTA 3 KILÓMETRO 383, Localidad de Constancia. Finalizando sin novedad.` },
-            { orden: 12, titulo: "12. Recorridas Moteles", texto: `- MOTEL VENUS:
-En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO BULEVAR ARTIGAS ENTRE REPÚBLICA DE CHILE Y REPÚBLICA DE BOLIVIA, en Motel VENUS y zonas aledañas, finalizando sin novedad.-
-
-- MOTEL GENESIS:
-En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO STEFANEL Y COSTA RICA, en Motel GENESIS y zonas aledañas, finalizando sin novedad.
-
-- MOTEL FEELING Y FECHORÍAS:
-En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO AVENIDA DOCTOR ROLDÁN Y CALLE LOS OLIVOS, en Motel FEELING y FECHORÍAS este último actualmente abandonado como así también zonas aledañas, finalizando sin novedad.` },
-            { orden: 13, titulo: "13. Puesto AFE", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar un puesto de observación sito en la UBICACIÓN DEL HECHO CALLE COMERCIO ESQUINA AVENIDA DE LAS AMÉRICAS (Depósito AFE) en prevención y disuasión de los delitos, finalizando sin novedad.-` },
-            { orden: 14, titulo: "14. Identificados", texto: `En el día de la fecha en circunstancias de recorridas, por parte de los FUNCIONARIOS ACTUANTES, en móvil SMI5783, se procede a Identificar a los TESTIGOS DEL EVENTO en el horario comprendido de _____ a _____ en las inmediaciones. Consultado a SGSP no poseen requisitoria al momento, a posterior se les permite continuar. Finalizando sin novedad.-` },
-            { orden: 15, titulo: "15. Citación Cumplida", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil oficial SMI 5783 se concurre al domicilio de TESTIGO DEL EVENTO ____________________ quien firma recibo de citación dejando constancia de su notificación.-` },
-            { orden: 16, titulo: "16. Certificado de Vecindad", texto: `Se presenta el TESTIGO DEL EVENTO quien solicita al presente CERTIFICADO DE VECINDAD el que se expide a solicitud de la parte interesada y a solo efectos de justificar su domicilio ante Oficinas de __________________ expresando éste que reside en ______________.
-El Compareciente es notificado de que la presente declaración posee carácter de DECLARACIÓN JURADA y que puede ser de aplicación el Art. 239 del Código Penal, que dice (Falsificación ideológica por un particular).
-El que, con motivo del otorgamiento o formalización de un documento público, ante un funcionario público, prestare declaración falsa sobre su identidad o estado, o cualquiera otra circunstancia de hecho, será castigado con tres a veinticuatro meses de prisión.
-Firma al pié como constancia de que el domicilio declarado es verdadero.-` },
-            { orden: 17, titulo: "17. Recorrida Los Olivos", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por Barrio los Olivos, recorriendo calles internas. Finalizando sin novedad.-` },
-            { orden: 18, titulo: "18. Recorrida Los Ceibos", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por Barrio Los Ceibos sito calle ROLDÁN ESQUINA REPÚBLICA DE BOLIVIA, recorriendo calles internas. Finalizando sin novedad.-` }
+            { orden: 1, titulo: "Operativo Ciudad", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en Móvil Oficial SMI5783 se procede a efectuar OPERATIVO CIUDAD estático con conos para la ordenanza del tránsito en EL LUGAR DEL HECHO. Procediendo a identificar a los siguientes CONDUCTORES con sus respectivos Vehículos que a continuación se detalla:\n1)- CONDUCTOR: \nVEHÍCULO: \n2)- CONDUCTOR: \nVEHÍCULO: \nCursados los datos filiatorios de los conductores y sus vehículos en el Sistema de Gestión de Seguridad Pública carecen de requisitoria pendiente al día de la fecha.` },
+            { orden: 2, titulo: "Recorrida Auto Balsa", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783, se efectuaron recorridas por AUTO BALSA, PLAYA SANTA MARÍA Y CAMINOS VECINALES de la zona. Finalizando sin novedad.-` },
+            { orden: 3, titulo: "Liceo 6 y Escuela 13", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar un puesto de observación sito en la UBICACIÓN DEL HECHO CALLE MONSEÑOR NICOLINI ESQUINA DOCTOR VÍCTOR GRILLE C (OBRA EN CONSTRUCCIÓN), en prevención y disuasión de los delitos, finalizando sin novedad.` },
+            { orden: 4, titulo: "Policlínica Nuevo Paysandú", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se realizó recorrida por el LUGAR DEL HECHO CALLE JUAN MANUEL BLANES ESQUINA AVENIDA DE LAS AMÉRICAS Y MONSEÑOR NICOLINI, zona de Policlínica de Salud Pública, finalizando sin novedad.-` },
+            { orden: 5, titulo: "Recorrida Nuevo Paysandú", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se efectuó recorrida en Barrio Nuevo Paysandú, por las calles, Monseñor Nicolini, María Ustia de Goya, Park Way, José Segundo Carballo, Calle 100, Juan Manuel Blanes, Víctor Grille, Raúl Celone, Marcelina Brugos de Fleitas, etc, finalizando sin novedad.-` },
+            { orden: 6, titulo: "Puesto Escuela Barrio Norte", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar un puesto de observación sito en la UBICACIÓN DEL HECHO CALLE REPÚBLICA DE VENEZUELA ESQUINA ASUNCIÓN, por prevención y disuasión de los delitos, finalizando sin novedad.` },
+            { orden: 7, titulo: "Recorrida Barrio Norte", texto: `En el día de la fecha FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por calle Valparaíso, Asunción, La Paz, Ecuador, Bolivia, Colombia, Costa Rica, Panamá Rep, Venezuela y calles internas del Barrio Norte. Finalizando sin novedad.-` },
+            { orden: 8, titulo: "Cancha de Pádel", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se efectuó puesto de observación en CAMINO LAS CANTERAS Y REPÚBLICA DE CHILE (cancha de biopadel), finalizando sin novedad.-` },
+            { orden: 9, titulo: "Recorrida Cancha de Racing", texto: `En el día de la fecha por parte de FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se efectuó recorrida en la UBICACIÓN DEL HECHO CALLE REPÚBLICA DE CHILE ESQUINA COSTA RICA (CANCHA DE RACING), finalizando sin novedad.` },
+            { orden: 10, titulo: "Puesto Melchora", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar un puesto de observación sito en la UBICACIÓN DEL HECHO AVENIDA DE LAS AMÉRICAS Y CAMINO LAS CANTERAS (centro educativo agrario MELCHORA CUENCA), por prevención y disuasión de los delitos, finalizando sin novedad.` },
+            { orden: 11, titulo: "Recorrida Constancia", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO RUTA 3 KILÓMETRO 383, Localidad de Constancia. Finalizando sin novedad.` },
+            { orden: 12, titulo: "Recorrida Motel Venus", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO BULEVAR ARTIGAS ENTRE REPÚBLICA DE CHILE Y REPÚBLICA DE BOLIVIA, en Motel VENUS y zonas aledañas, finalizando sin novedad.-` },
+            { orden: 13, titulo: "Recorrida Motel Génesis", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO STEFANEL Y COSTA RICA, en Motel GENESIS y zonas aledañas, finalizando sin novedad.-` },
+            { orden: 14, titulo: "Recorrida Motel Feeling y Fechorías", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por la UBICACIÓN DEL HECHO AVENIDA DOCTOR ROLDÁN Y CALLE LOS OLIVOS, en Motel FEELING y FECHORÍAS este último actualmente abandonado como así también zonas aledañas, finalizando sin novedad.-` },
+            { orden: 15, titulo: "Puesto AFE", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar un puesto de observación sito en la UBICACIÓN DEL HECHO CALLE COMERCIO ESQUINA AVENIDA DE LAS AMÉRICAS (Depósito AFE) en prevención y disuasión de los delitos, finalizando sin novedad.-` },
+            { orden: 16, titulo: "Identificados", texto: `En el día de la fecha en circunstancias de recorridas, por parte de los FUNCIONARIOS ACTUANTES, en móvil SMI5783, se procede a Identificar a los TESTIGOS DEL EVENTO en las inmediaciones. Consultado a SGSP no poseen requisitoria al momento, a posterior se les permite continuar. Finalizando sin novedad.-` },
+            { orden: 17, titulo: "Citación Cumplida", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil oficial SMI 5783 se concurre al domicilio de TESTIGO DEL EVENTO ____________________ quien firma recibo de citación dejando constancia de su notificación.-` },
+            { orden: 18, titulo: "Certificado de Vecindad", texto: `Se presenta el TESTIGO DEL EVENTO quien solicita al presente CERTIFICADO DE VECINDAD el que se expide a solicitud de la parte interesada y a solo efectos de justificar su domicilio ante Oficinas de __________________ expresando éste que reside en ______________.\nEl Compareciente es notificado de que la presente declaración posee carácter de DECLARACIÓN JURADA y que puede ser de aplicación el Art. 239 del Código Penal, que dice (Falsificación ideológica por un particular).\nEl que, con motivo del otorgamiento o formalización de un documento público, ante un funcionario público, prestare declaración falsa sobre su identidad o estado, o cualquiera otra circunstancia de hecho, será castigado con tres a veinticuatro meses de prisión.\nFirma al pié como constancia de que el domicilio declarado es verdadero.-` },
+            { orden: 19, titulo: "Recorrida Los Olivos", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por Barrio los Olivos, recorriendo calles internas. Finalizando sin novedad.-` },
+            { orden: 20, titulo: "Recorrida Los Ceibos", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por Barrio Los Ceibos sito calle ROLDÁN ESQUINA REPÚBLICA DE BOLIVIA, recorriendo calles internas. Finalizando sin novedad.-` }
         ];
 
-        const CACHE_PLANTILLAS_KEY = 'plantillas_offline_cache_v2';
+        const CACHE_PLANTILLAS_KEY = 'plantillas_offline_cache_v4';
 
         function fusionarConOficiales(listaExterna) {
             const mapa = new Map();
@@ -636,6 +623,9 @@ Firma al pié como constancia de que el domicilio declarado es verdadero.-` },
             });
             if (Array.isArray(listaExterna)) {
                 listaExterna.forEach((item) => {
+                    if (item.orden && item.orden >= 1 && item.orden <= plantillasOficiales.length) {
+                        return;
+                    }
                     const clave = item.orden || item.id;
                     mapa.set(clave, item);
                 });
@@ -663,13 +653,17 @@ Firma al pié como constancia de que el domicilio declarado es verdadero.-` },
             try {
                 const colRef = collection(db, "plantillas");
                 const snap = await getDocs(colRef);
-                const existentesPorOrden = new Set();
+                const docsPorOrden = new Map();
                 snap.forEach(d => {
-                    if (d.data().orden) existentesPorOrden.add(d.data().orden);
+                    const data = d.data();
+                    if (data.orden) docsPorOrden.set(data.orden, { id: d.id, ...data });
                 });
                 for (const p of plantillasOficiales) {
-                    if (!existentesPorOrden.has(p.orden)) {
+                    const existente = docsPorOrden.get(p.orden);
+                    if (!existente) {
                         await addDoc(colRef, { orden: p.orden, titulo: p.titulo, texto: p.texto, creado: serverTimestamp() });
+                    } else if (existente.titulo !== p.titulo || existente.texto !== p.texto) {
+                        await updateDoc(doc(db, "plantillas", existente.id), { titulo: p.titulo, texto: p.texto });
                     }
                 }
             } catch (e) {
