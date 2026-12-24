@@ -219,8 +219,269 @@
             }
         }
     </style>
+    <style id="estilosNavidad">
+        body.modo-navidad .top-header {
+            position: relative;
+            overflow: visible;
+            border-bottom-color: rgba(248, 113, 113, 0.38);
+        }
+
+        /* Guirnalda con cable y bombillas estilo C9 en el encabezado */
+        .luces-navidad {
+            display: none;
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -13px;
+            height: 22px;
+            pointer-events: none;
+            justify-content: space-around;
+            align-items: flex-start;
+            z-index: 60;
+            padding: 0 12px;
+        }
+
+        .luces-navidad::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 2px;
+            height: 2px;
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(34, 197, 94, 0.45) 0 18px,
+                rgba(15, 23, 42, 0.9) 18px 24px
+            );
+        }
+
+        body.modo-navidad .luces-navidad {
+            display: flex;
+        }
+
+        .luces-navidad span {
+            position: relative;
+            width: 10px;
+            height: 15px;
+            margin-top: 3px;
+            border-radius: 50% 50% 45% 45% / 35% 35% 65% 65%;
+            display: inline-block;
+            animation: titilarLuz 2.1s infinite alternate ease-in-out;
+        }
+
+        .luces-navidad span::before {
+            content: "";
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 4px;
+            border-radius: 2px 2px 0 0;
+            background: #1e293b;
+        }
+
+        .luces-navidad span:nth-child(4n+1) {
+            background: radial-gradient(circle at 35% 30%, #fecaca, #ef4444 65%, #991b1b);
+            box-shadow: 0 0 12px 3px rgba(239, 68, 68, 0.85);
+            animation-delay: 0s;
+        }
+        .luces-navidad span:nth-child(4n+2) {
+            background: radial-gradient(circle at 35% 30%, #bbf7d0, #22c55e 65%, #166534);
+            box-shadow: 0 0 12px 3px rgba(34, 197, 94, 0.85);
+            animation-delay: 0.45s;
+        }
+        .luces-navidad span:nth-child(4n+3) {
+            background: radial-gradient(circle at 35% 30%, #fef08a, #fbbf24 65%, #b45309);
+            box-shadow: 0 0 13px 3px rgba(251, 191, 36, 0.9);
+            animation-delay: 0.9s;
+        }
+        .luces-navidad span:nth-child(4n+4) {
+            background: radial-gradient(circle at 35% 30%, #bae6fd, #38bdf8 65%, #0369a1);
+            box-shadow: 0 0 12px 3px rgba(56, 189, 248, 0.85);
+            animation-delay: 1.35s;
+        }
+
+        @keyframes titilarLuz {
+            0% { opacity: 0.45; transform: translateY(0) scale(0.92); }
+            100% { opacity: 1; transform: translateY(2px) scale(1.12); }
+        }
+
+        /* Luces repartidas por toda la pantalla (no bloquean clics) */
+        #lucesAmbientePantalla {
+            display: none;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            overflow: hidden;
+        }
+
+        body.modo-navidad #lucesAmbientePantalla {
+            display: block;
+        }
+
+        .luz-ambiente {
+            position: absolute;
+            border-radius: 50%;
+            animation: flotarLuzAmbiente ease-in-out infinite alternate;
+        }
+
+        @keyframes flotarLuzAmbiente {
+            0% {
+                opacity: 0.22;
+                transform: translate3d(0, 0, 0) scale(0.85);
+            }
+            100% {
+                opacity: 0.88;
+                transform: translate3d(8px, -10px, 0) scale(1.25);
+            }
+        }
+
+        /* Capa de nieve cayendo (no bloquea clics) */
+        #contenedorNieve {
+            display: none;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        body.modo-navidad #contenedorNieve {
+            display: block;
+        }
+
+        .copo-nieve {
+            position: absolute;
+            top: -20px;
+            color: rgba(241, 245, 249, 0.88);
+            user-select: none;
+            animation: caerNieve linear infinite;
+            text-shadow: 0 0 8px rgba(186, 230, 253, 0.75);
+        }
+
+        @keyframes caerNieve {
+            0% {
+                transform: translateY(-20px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.95; }
+            90% { opacity: 0.82; }
+            100% {
+                transform: translateY(105vh) translateX(42px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        body.modo-navidad .section-card,
+        body.modo-navidad .footer-quote-card {
+            border-top: 3px solid rgba(226, 232, 240, 0.75);
+            box-shadow: 0 -2px 14px rgba(186, 230, 253, 0.16), 0 18px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Cartel de ¡Felices Fiestas! más grande y vistoso */
+        .arbol-navidad-sidebar {
+            display: none;
+            margin: 14px 14px 10px;
+            padding: 18px 14px;
+            border-radius: 16px;
+            background: linear-gradient(155deg, rgba(20, 83, 45, 0.48), rgba(15, 23, 42, 0.92), rgba(127, 29, 29, 0.32));
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            text-align: center;
+        }
+
+        body.modo-navidad .arbol-navidad-sidebar {
+            display: block;
+        }
+
+        .arbol-navidad-sidebar .arbol-icono {
+            font-size: 3.1rem;
+            line-height: 1;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.55));
+        }
+
+        .arbol-navidad-sidebar span {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fde68a;
+            letter-spacing: 0.04em;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Saludo navideño expandido para ocupar todo el espacio libre debajo de las pestañas */
+        body.modo-navidad .sidebar {
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.modo-navidad .sidebar-menu {
+            flex-grow: 0;
+            padding-bottom: 8px;
+        }
+
+        .saludo-navidad-sidebar {
+            display: none;
+            flex: 1 1 auto;
+            margin: 8px 14px 12px;
+            padding: 20px 16px;
+            border-radius: 16px;
+            background: linear-gradient(160deg, rgba(127, 29, 29, 0.42), rgba(15, 23, 42, 0.94), rgba(20, 83, 45, 0.38));
+            border: 1px solid rgba(251, 191, 36, 0.46);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+            font-size: clamp(0.98rem, 1.15vw, 1.14rem);
+            font-style: italic;
+            font-weight: 500;
+            line-height: 1.65;
+            color: #fef3c7;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+        }
+
+        body.modo-navidad .saludo-navidad-sidebar {
+            display: flex;
+        }
+
+        .saludo-navidad-sidebar i {
+            font-size: 1.5rem;
+            color: #fbbf24;
+            filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.45));
+        }
+
+        /* Ocultar el recuadro inferior duplicado cuando el modo navideño está activo */
+        body.modo-navidad .footer {
+            display: none;
+        }
+
+        body.modo-navidad .footer-quote-card {
+            background: linear-gradient(145deg, rgba(127, 29, 29, 0.32), rgba(15, 23, 42, 0.96), rgba(20, 83, 45, 0.32));
+            border-color: rgba(251, 191, 36, 0.42);
+        }
+
+        body.modo-navidad .footer-quote-card::before {
+            background: linear-gradient(90deg, transparent, #ef4444, #fbbf24, #22c55e, transparent);
+        }
+
+        @media (max-width: 760px) {
+            body.modo-navidad .saludo-navidad-sidebar {
+                flex: none;
+                min-height: 140px;
+                font-size: 1rem;
+                padding: 16px;
+            }
+        }
+    </style>
 </head>
 <body>
+    <div id="lucesAmbientePantalla" aria-hidden="true"></div>
+    <div id="contenedorNieve" aria-hidden="true"></div>
 
     <!-- SIDEBAR DE NAVEGACIÓN -->
     <aside class="sidebar" id="mainSidebar">
@@ -228,10 +489,18 @@
             <img src="logo-minterior.png" alt="Ministerio del Interior" style="width: 32px; height: 32px; object-fit: contain;">
             <span>NUEVE96SEIS</span>
         </div>
+        <div class="arbol-navidad-sidebar">
+            <div class="arbol-icono">🎄</div>
+            <span>¡Felices Fiestas!</span>
+        </div>
         <ul class="sidebar-menu">
             <li><a href="#" class="nav-link active" onclick="seleccionarMenu(this, 'narraciones')"><i class="fa-solid fa-file-lines"></i> Plantillas de Narraciones</a></li>
             <li><a href="#" class="nav-link" onclick="seleccionarMenu(this, 'cedulasFuncionarios')"><i class="fa-solid fa-address-card"></i> Cédulas de Funcionarios</a></li>
         </ul>
+        <div class="saludo-navidad-sidebar" id="saludoNavidadSidebar">
+            <i class="fa-solid fa-star"></i>
+            <span id="textoSaludoNavidad">“Mientras muchos celebran en casa, otros cuidan la ciudad con el uniforme puesto. Gracias por el compromiso, el respaldo y la guardia compartida. ¡Feliz Navidad a todo el equipo de Comisaría Quinta!”</span>
+        </div>
         <div class="sidebar-footer-logout">
             <div style="font-size: 0.75rem; color: #94a3b8; text-align: center;">
                 <i class="fa-solid fa-shield-halved" style="color: #34d399;"></i> Unidad: <strong>COMISARÍA QUINTA</strong>
@@ -248,6 +517,13 @@
             </div>
             <div class="header-badge" id="badgeEstadoRed">
                 <span class="pulse-dot" id="dotEstadoRed"></span> <span id="textoEstadoRed">EN SERVICIO (SGSP)</span>
+            </div>
+            <div class="luces-navidad" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
             </div>
         </header>
 
@@ -594,7 +870,7 @@
         const plantillasOficiales = [
             { orden: 1, titulo: "Operativo Ciudad", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en Móvil Oficial SMI5783 se procede a efectuar OPERATIVO CIUDAD estático con conos para la ordenanza del tránsito en EL LUGAR DEL HECHO. Procediendo a identificar a los siguientes CONDUCTORES con sus respectivos Vehículos que a continuación se detalla:\n1)- CONDUCTOR: \nVEHÍCULO: \n2)- CONDUCTOR: \nVEHÍCULO: \nCursados los datos filiatorios de los conductores y sus vehículos en el Sistema de Gestión de Seguridad Pública carecen de requisitoria pendiente al día de la fecha.` },
             { orden: 2, titulo: "Recorrida Auto Balsa", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783, se efectuaron recorridas por AUTO BALSA, PLAYA SANTA MARÍA Y CAMINOS VECINALES de la zona. Finalizando sin novedad.-` },
-            { orden: 3, titulo: "Liceo 6 y Escuela 13", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar un puesto de observación sito en la UBICACIÓN DEL HECHO CALLE MONSEÑOR NICOLINI ESQUINA DOCTOR VÍCTOR GRILLE C (OBRA EN CONSTRUCCIÓN), en prevención y disuasión de los delitos, finalizando sin novedad.` },
+            { orden: 3, titulo: "Liceo 6 y Escuela 13", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar un puesto de observación sito en la UBICACIÓN DEL HECHO CALLE PARK WAY ESQUINA CALLE MONSEÑOR NICOLINI (FRENTE A LICEO 6 Y ESCUELA NRO 13), en prevención y disuasión de los delitos, finalizando sin novedad.` },
             { orden: 4, titulo: "Policlínica Nuevo Paysandú", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se realizó recorrida por el LUGAR DEL HECHO CALLE JUAN MANUEL BLANES ESQUINA AVENIDA DE LAS AMÉRICAS Y MONSEÑOR NICOLINI, zona de Policlínica de Salud Pública, finalizando sin novedad.-` },
             { orden: 5, titulo: "Recorrida Nuevo Paysandú", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se efectuó recorrida en Barrio Nuevo Paysandú, por las calles, Monseñor Nicolini, María Ustia de Goya, Park Way, José Segundo Carballo, Calle 100, Juan Manuel Blanes, Víctor Grille, Raúl Celone, Marcelina Brugos de Fleitas, etc, finalizando sin novedad.-` },
             { orden: 6, titulo: "Puesto Escuela Barrio Norte", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar un puesto de observación sito en la UBICACIÓN DEL HECHO CALLE REPÚBLICA DE VENEZUELA ESQUINA ASUNCIÓN, por prevención y disuasión de los delitos, finalizando sin novedad.` },
@@ -611,10 +887,11 @@
             { orden: 17, titulo: "Citación Cumplida", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil oficial SMI 5783 se concurre al domicilio de TESTIGO DEL EVENTO ____________________ quien firma recibo de citación dejando constancia de su notificación.-` },
             { orden: 18, titulo: "Certificado de Vecindad", texto: `Se presenta el TESTIGO DEL EVENTO quien solicita al presente CERTIFICADO DE VECINDAD el que se expide a solicitud de la parte interesada y a solo efectos de justificar su domicilio ante Oficinas de __________________ expresando éste que reside en ______________.\nEl Compareciente es notificado de que la presente declaración posee carácter de DECLARACIÓN JURADA y que puede ser de aplicación el Art. 239 del Código Penal, que dice (Falsificación ideológica por un particular).\nEl que, con motivo del otorgamiento o formalización de un documento público, ante un funcionario público, prestare declaración falsa sobre su identidad o estado, o cualquiera otra circunstancia de hecho, será castigado con tres a veinticuatro meses de prisión.\nFirma al pié como constancia de que el domicilio declarado es verdadero.-` },
             { orden: 19, titulo: "Recorrida Los Olivos", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por Barrio los Olivos, recorriendo calles internas. Finalizando sin novedad.-` },
-            { orden: 20, titulo: "Recorrida Los Ceibos", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por Barrio Los Ceibos sito calle ROLDÁN ESQUINA REPÚBLICA DE BOLIVIA, recorriendo calles internas. Finalizando sin novedad.-` }
+            { orden: 20, titulo: "Recorrida Los Ceibos", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783 se procede a realizar recorridas por Barrio Los Ceibos sito calle ROLDÁN ESQUINA REPÚBLICA DE BOLIVIA, recorriendo calles internas. Finalizando sin novedad.-` },
+            { orden: 21, titulo: "Recorridas Oxipal", texto: `En el día de la fecha, por parte de los FUNCIONARIOS ACTUANTES, en móvil oficial SMI 5783, se procede a realizar recorridas preventivas por las instalaciones de la industria maderera OXIPAL S.A., ubicada en Ruta 3, kilómetro 378, a efectos de efectuar controles de seguridad y prevención en la zona.\n\nFinalizando las mismas sin novedad.` }
         ];
 
-        const CACHE_PLANTILLAS_KEY = 'plantillas_offline_cache_v4';
+        const CACHE_PLANTILLAS_KEY = 'plantillas_offline_cache_v5';
 
         function fusionarConOficiales(listaExterna) {
             const mapa = new Map();
@@ -858,5 +1135,69 @@
             });
         }
     </script>
+    <script>
+        (function() {
+            const hoy = new Date();
+            const mes = hoy.getMonth(); // 11 = diciembre
+            const dia = hoy.getDate();
+
+            const esNavidad = (mes === 11 && (dia === 24 || dia === 25));
+            if (!esNavidad) return;
+
+            document.body.classList.add('modo-navidad');
+
+            // Más copos de nieve cayendo en toda la pantalla
+            const contenedorNieve = document.getElementById('contenedorNieve');
+            if (contenedorNieve) {
+                const simbolos = ['❄', '❅', '❆', '•'];
+                const cantidad = window.innerWidth < 600 ? 42 : 75;
+
+                for (let i = 0; i < cantidad; i++) {
+                    const copo = document.createElement('span');
+                    copo.className = 'copo-nieve';
+                    copo.textContent = simbolos[i % simbolos.length];
+                    copo.style.left = Math.random() * 100 + 'vw';
+                    copo.style.fontSize = (9 + Math.random() * 15) + 'px';
+                    copo.style.animationDuration = (5.5 + Math.random() * 8.5) + 's';
+                    copo.style.animationDelay = (-Math.random() * 10) + 's';
+                    contenedorNieve.appendChild(copo);
+                }
+            }
+
+            // Luces navideñas repartidas por toda la pantalla
+            const lucesAmbiente = document.getElementById('lucesAmbientePantalla');
+            if (lucesAmbiente) {
+                const colores = [
+                    'rgba(239, 68, 68, 0.9)',
+                    'rgba(34, 197, 94, 0.9)',
+                    'rgba(251, 191, 36, 0.95)',
+                    'rgba(56, 189, 248, 0.9)'
+                ];
+                const totalLuces = window.innerWidth < 600 ? 22 : 38;
+
+                for (let i = 0; i < totalLuces; i++) {
+                    const luz = document.createElement('span');
+                    const color = colores[i % colores.length];
+                    const tamano = 5 + Math.random() * 7;
+                    luz.className = 'luz-ambiente';
+                    luz.style.width = tamano + 'px';
+                    luz.style.height = tamano + 'px';
+                    luz.style.left = (2 + Math.random() * 96) + 'vw';
+                    luz.style.top = (6 + Math.random() * 90) + 'vh';
+                    luz.style.background = color;
+                    luz.style.boxShadow = `0 0 ${10 + tamano * 1.8}px ${Math.max(2, tamano * 0.45)}px ${color}`;
+                    luz.style.animationDuration = (1.6 + Math.random() * 2.2) + 's';
+                    luz.style.animationDelay = (-Math.random() * 3) + 's';
+                    lucesAmbiente.appendChild(luz);
+                }
+            }
+
+            const textoSaludo = document.getElementById('textoSaludoNavidad');
+            if (textoSaludo) {
+                textoSaludo.textContent = '“Mientras muchos celebran en casa, otros cuidan la ciudad con el uniforme puesto. Gracias por el compromiso, el respaldo y la guardia compartida. ¡Feliz Navidad a todo el equipo de Comisaría Quinta!”';
+            }
+        })();
+    </script>
 </body>
 </html>
+```[cite: 5, 7]
