@@ -133,80 +133,6 @@
             font-size: 0.8rem;
         }
 
-        /* ==========================================
-           RECUADRO DESTACADO PARA LA FRASE DEL FOOTER
-           ========================================== */
-        .footer {
-            padding: 28px clamp(16px, 3vw, 40px) 34px;
-            background: transparent;
-            border-top: none;
-        }
-
-        .footer-quote-card {
-            position: relative;
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 20px 26px;
-            border-radius: 16px;
-            background: linear-gradient(145deg, rgba(19, 34, 58, 0.95), rgba(9, 16, 29, 0.98));
-            border: 1px solid rgba(96, 165, 250, 0.32);
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            overflow: hidden;
-        }
-
-        .footer-quote-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 15%;
-            right: 15%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #f5b942, #60a5fa, transparent);
-        }
-
-        .footer-quote-icon {
-            flex-shrink: 0;
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            display: grid;
-            place-items: center;
-            background: rgba(245, 185, 66, 0.14);
-            border: 1px solid rgba(245, 185, 66, 0.32);
-            color: #fbbf24;
-            font-size: 1.35rem;
-            box-shadow: 0 0 18px rgba(245, 185, 66, 0.14);
-        }
-
-        .footer-quote-card p {
-            margin: 0;
-            font-size: clamp(1.02rem, 1.4vw, 1.16rem);
-            font-weight: 500;
-            font-style: italic;
-            line-height: 1.55;
-            letter-spacing: 0.01em;
-            color: #f1f5f9;
-            text-align: left;
-            display: block;
-        }
-
-        @media (max-width: 600px) {
-            .footer-quote-card {
-                flex-direction: column;
-                text-align: center;
-                padding: 18px 18px;
-                gap: 12px;
-            }
-            .footer-quote-card p {
-                text-align: center;
-                font-size: 1rem;
-            }
-        }
-
         @media (max-width: 480px) {
             .item-funcionario-row {
                 flex-wrap: wrap;
@@ -226,7 +152,6 @@
             border-bottom-color: rgba(248, 113, 113, 0.38);
         }
 
-        /* Guirnalda con cable y bombillas estilo C9 en el encabezado */
         .luces-navidad {
             display: none;
             position: absolute;
@@ -307,7 +232,6 @@
             100% { opacity: 1; transform: translateY(2px) scale(1.12); }
         }
 
-        /* Luces repartidas por toda la pantalla (no bloquean clics) */
         #lucesAmbientePantalla {
             display: none;
             position: fixed;
@@ -338,7 +262,6 @@
             }
         }
 
-        /* Capa de nieve cayendo (no bloquea clics) */
         #contenedorNieve {
             display: none;
             position: fixed;
@@ -374,13 +297,6 @@
             }
         }
 
-        body.modo-navidad .section-card,
-        body.modo-navidad .footer-quote-card {
-            border-top: 3px solid rgba(226, 232, 240, 0.75);
-            box-shadow: 0 -2px 14px rgba(186, 230, 253, 0.16), 0 18px 40px rgba(0, 0, 0, 0.35);
-        }
-
-        /* Cartel de ¡Felices Fiestas! más grande y vistoso */
         .arbol-navidad-sidebar {
             display: none;
             margin: 14px 14px 10px;
@@ -412,69 +328,13 @@
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
         }
 
-        /* Saludo navideño expandido para ocupar todo el espacio libre debajo de las pestañas */
-        body.modo-navidad .sidebar {
-            display: flex;
-            flex-direction: column;
-        }
-
-        body.modo-navidad .sidebar-menu {
-            flex-grow: 0;
-            padding-bottom: 8px;
-        }
-
-        .saludo-navidad-sidebar {
-            display: none;
-            flex: 1 1 auto;
-            margin: 8px 14px 12px;
-            padding: 20px 16px;
-            border-radius: 16px;
+        body.modo-navidad .sidebar-quote-card {
             background: linear-gradient(160deg, rgba(127, 29, 29, 0.42), rgba(15, 23, 42, 0.94), rgba(20, 83, 45, 0.38));
-            border: 1px solid rgba(251, 191, 36, 0.46);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-            font-size: clamp(0.98rem, 1.15vw, 1.14rem);
-            font-style: italic;
-            font-weight: 500;
-            line-height: 1.65;
+            border-color: rgba(251, 191, 36, 0.46);
+        }
+
+        body.modo-navidad .sidebar-quote-card p {
             color: #fef3c7;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            gap: 12px;
-        }
-
-        body.modo-navidad .saludo-navidad-sidebar {
-            display: flex;
-        }
-
-        .saludo-navidad-sidebar i {
-            font-size: 1.5rem;
-            color: #fbbf24;
-            filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.45));
-        }
-
-        /* Ocultar el recuadro inferior duplicado cuando el modo navideño está activo */
-        body.modo-navidad .footer {
-            display: none;
-        }
-
-        body.modo-navidad .footer-quote-card {
-            background: linear-gradient(145deg, rgba(127, 29, 29, 0.32), rgba(15, 23, 42, 0.96), rgba(20, 83, 45, 0.32));
-            border-color: rgba(251, 191, 36, 0.42);
-        }
-
-        body.modo-navidad .footer-quote-card::before {
-            background: linear-gradient(90deg, transparent, #ef4444, #fbbf24, #22c55e, transparent);
-        }
-
-        @media (max-width: 760px) {
-            body.modo-navidad .saludo-navidad-sidebar {
-                flex: none;
-                min-height: 140px;
-                font-size: 1rem;
-                padding: 16px;
-            }
         }
     </style>
 </head>
@@ -496,9 +356,9 @@
             <li><a href="#" class="nav-link active" onclick="seleccionarMenu(this, 'narraciones')"><i class="fa-solid fa-file-lines"></i> Plantillas de Narraciones</a></li>
             <li><a href="#" class="nav-link" onclick="seleccionarMenu(this, 'cedulasFuncionarios')"><i class="fa-solid fa-address-card"></i> Cédulas de Funcionarios</a></li>
         </ul>
-        <div class="saludo-navidad-sidebar" id="saludoNavidadSidebar">
-            <i class="fa-solid fa-star"></i>
-            <span id="textoSaludoNavidad">“Mientras muchos celebran en casa, otros cuidan la ciudad con el uniforme puesto. Gracias por el compromiso, el respaldo y la guardia compartida. ¡Feliz Navidad a todo el equipo de Comisaría Quinta!”</span>
+        <div class="sidebar-quote-card" id="saludoSidebar">
+            <i class="fa-solid fa-handshake-angle"></i>
+            <p id="textoSaludoSidebar">“Un buen turno no se mide por lo tranquilo que esté, sino por saber que tenés a alguien que te respalda al lado.”</p>
         </div>
         <div class="sidebar-footer-logout">
             <div style="font-size: 0.75rem; color: #94a3b8; text-align: center;">
@@ -592,15 +452,6 @@
                 </div>
             </section>
         </main>
-
-        <footer class="footer">
-            <div class="footer-quote-card">
-                <div class="footer-quote-icon" aria-hidden="true">
-                    <i class="fa-solid fa-handshake-angle"></i>
-                </div>
-                <p>“Un buen turno no se mide por lo tranquilo que esté, sino por saber que tenés a alguien que te respalda al lado.”</p>
-            </div>
-        </footer>
     </div>
 
     <!-- SCRIPT DE FIREBASE + CÉDULAS + RESPALDO OFFLINE -->
@@ -623,7 +474,6 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // --- INDICADOR DE ESTADO DE CONEXIÓN (ONLINE / OFFLINE) ---
         const badgeEstadoRed = document.getElementById('badgeEstadoRed');
         const dotEstadoRed = document.getElementById('dotEstadoRed');
         const textoEstadoRed = document.getElementById('textoEstadoRed');
@@ -647,7 +497,6 @@
         window.addEventListener('offline', actualizarEstadoRed);
         actualizarEstadoRed();
 
-        // Navegación entre Pestañas
         window.seleccionarMenu = function(elemento, seccionId) {
             const navLinks = document.querySelectorAll('.sidebar-menu .nav-link');
             navLinks.forEach(link => link.classList.remove('active'));
@@ -665,7 +514,6 @@
             }
         };
 
-        // --- GESTIÓN DE FUNCIONARIOS ACTUANTES (HASTA 3 - 8 HORAS - SIEMPRE MAYÚSCULAS) ---
         const inputAgente1 = document.getElementById('inputAgente1');
         const inputAgente2 = document.getElementById('inputAgente2');
         const inputAgente3 = document.getElementById('inputAgente3');
@@ -760,7 +608,6 @@
             }
         });
 
-        // --- DIRECTORIO DE CÉDULAS DE FUNCIONARIOS (TARJETAS HORIZONTALES) ---
         const funcionariosBase = [
             { grado: "6", apellidos: "TORMOS LOPEZ", nombres: "MARCOS JAVIER", cedula: "4598013-4" },
             { grado: "4", apellidos: "DURE CABAÑA", nombres: "MARCELO RAMON", cedula: "4284136-3" },
@@ -862,7 +709,6 @@
             inputBuscarFuncionario.addEventListener('input', renderizarFuncionarios);
         }
 
-        // --- PLANTILLAS OPERATIVAS (SIN NÚMEROS, MOTELES SEPARADOS Y SIN HORARIOS) ---
         const plantillasOficiales = [
             { orden: 1, titulo: "Operativo Ciudad", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en Móvil Oficial SMI5783 se procede a efectuar OPERATIVO CIUDAD estático con conos para la ordenanza del tránsito en EL LUGAR DEL HECHO. Procediendo a identificar a los siguientes CONDUCTORES con sus respectivos Vehículos que a continuación se detalla:\n1)- CONDUCTOR: \nVEHÍCULO: \n2)- CONDUCTOR: \nVEHÍCULO: \nCursados los datos filiatorios de los conductores y sus vehículos en el Sistema de Gestión de Seguridad Pública carecen de requisitoria pendiente al día de la fecha.` },
             { orden: 2, titulo: "Recorrida Auto Balsa", texto: `En el día de la fecha por parte de los FUNCIONARIOS ACTUANTES en móvil Oficial SMI5783, se efectuaron recorridas por AUTO BALSA, PLAYA SANTA MARÍA Y CAMINOS VECINALES de la zona. Finalizando sin novedad.-` },
@@ -1000,7 +846,7 @@
                     <h3 ${editableAttr}>${p.titulo}</h3>
                     <pre><code ${editableAttr}>${textoProcesado}</code></pre>
                     <div style="display: flex; gap: 8px; align-self: flex-end; margin-top: 6px;">
-                        <button type="button" class="btn-copiar-plantilla" style="background-color: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.3); padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.75rem;"><i class="fa-solid fa-copy"></i> Copiar</button>
+                        <button type="button" class="btn-copiar-plantilla"><i class="fa-solid fa-copy"></i> Copiar</button>
                         <button type="button" class="btn-eliminar-plantilla" title="Eliminar"><i class="fa-solid fa-trash-can"></i></button>
                     </div>
                 `;
@@ -1134,7 +980,7 @@
     <script>
         (function() {
             const hoy = new Date();
-            const mes = hoy.getMonth(); // 11 = diciembre
+            const mes = hoy.getMonth();
             const dia = hoy.getDate();
 
             const esNavidad = (mes === 11 && (dia === 24 || dia === 25));
@@ -1142,7 +988,6 @@
 
             document.body.classList.add('modo-navidad');
 
-            // Más copos de nieve cayendo en toda la pantalla
             const contenedorNieve = document.getElementById('contenedorNieve');
             if (contenedorNieve) {
                 const simbolos = ['❄', '❅', '❆', '•'];
@@ -1160,7 +1005,6 @@
                 }
             }
 
-            // Luces navideñas repartidas por toda la pantalla
             const lucesAmbiente = document.getElementById('lucesAmbientePantalla');
             if (lucesAmbiente) {
                 const colores = [
@@ -1188,7 +1032,7 @@
                 }
             }
 
-            const textoSaludo = document.getElementById('textoSaludoNavidad');
+            const textoSaludo = document.getElementById('textoSaludoSidebar');
             if (textoSaludo) {
                 textoSaludo.textContent = '“Mientras muchos celebran en casa, otros cuidan la ciudad con el uniforme puesto. Gracias por el compromiso, el respaldo y la guardia compartida. ¡Feliz Navidad a todo el equipo de Comisaría Quinta!”';
             }
