@@ -437,7 +437,6 @@
             font-weight: 500;
             line-height: 1.65;
             color: #fef3c7;
-            display: none;
             flex-direction: column;
             justify-content: center;
             align-items: center;
@@ -512,8 +511,7 @@
     <div class="main-container" id="vistaPrincipal">
         <header class="top-header">
             <div class="header-title">
-                <h1>Panel de Operaciones Policiales</h1>
-                <p>Gestión rápida de narraciones y cédulas de personal en servicio</p>
+                <h1>PANEL DE OPERACIONES POLICIALES</h1>
             </div>
             <div class="header-badge" id="badgeEstadoRed">
                 <span class="pulse-dot" id="dotEstadoRed"></span> <span id="textoEstadoRed">EN SERVICIO (SGSP)</span>
@@ -535,12 +533,11 @@
                 <!-- BLOQUE: CONFIGURADOR DE FUNCIONARIOS ACTUANTES (HASTA 3 - 8 HORAS) -->
                 <div style="padding: 18px 24px; margin-bottom: 25px; background: linear-gradient(145deg, rgba(30, 58, 138, 0.25), rgba(16, 24, 39, 0.95)); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px;">
                     <div class="section-header" style="margin-bottom: 12px;">
-                        <h2 style="font-size: 1.1rem;"><i class="fa-solid fa-user-shield" style="color: #60a5fa;"></i> Funcionarios Actuantes en Servicio (Autocompletar durante 8 horas)</h2>
+                        <h2 style="font-size: 1.1rem;"><i class="fa-solid fa-user-shield" style="color: #60a5fa;"></i> FUNCIONARIOS ACTUANTES EN SERVICIO</h2>
                         <button type="button" id="btnResetActuantes" class="btn-volver" title="Restablecer a Neutro" style="margin: 0; padding: 6px 12px; font-size: 0.75rem;">
                             <i class="fa-solid fa-rotate-right"></i> Restablecer Neutro
                         </button>
                     </div>
-                    <p class="section-desc" style="margin-bottom: 12px; font-size: 0.85rem;">Ingrese 2 o hasta 3 funcionarios una sola vez (se guardan automáticamente en MAYÚSCULAS). Las plantillas se autocompletarán durante 8 horas.</p>
                     
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) auto; gap: 12px; align-items: center;">
                         <input type="text" id="inputAgente1" placeholder="1.º Funcionario (Ej: AGENTE AXEL CASTELL)" class="input-field input-mayusculas">
@@ -554,14 +551,13 @@
                 </div>
 
                 <div class="section-header">
-                    <h2><i class="fa-solid fa-file-pen"></i> Plantillas de Narraciones Operativas</h2>
+                    <h2><i class="fa-solid fa-file-pen"></i> Plantillas de Narraciones</h2>
                     <div class="header-actions">
                         <button type="button" id="btnNuevaPlantilla" class="btn-add-plantilla" title="Agregar nueva plantilla">
                             <i class="fa-solid fa-plus"></i> Nueva Plantilla
                         </button>
                     </div>
                 </div>
-                <p class="section-desc">Las narraciones existentes son de solo lectura para copiar directo; únicamente la plantilla recién creada se puede editar al momento de crearla.</p>
 
                 <!-- BUSCADOR INTELIGENTE DE PLANTILLAS -->
                 <div style="position: relative; margin-bottom: 20px;">
@@ -579,7 +575,7 @@
                 <div class="section-header">
                     <h2><i class="fa-solid fa-address-card"></i> Cédulas de Funcionarios - Comisaría Quinta</h2>
                 </div>
-                <p class="section-desc">Busque rápidamente por apellido, nombre, grado o cédula y copie el número con un toque para cargarlo en el SGSP. Funciona 100% sin conexión.</p>
+                <p class="section-desc">Busque rápidamente por apellido, nombre, grado o cédula y copie el número con un toque para cargarlo en el SGSP.</p>
 
                 <!-- BUSCADOR RÁPIDO POR APELLIDO O CÉDULA -->
                 <div style="position: relative; margin-bottom: 20px;">
